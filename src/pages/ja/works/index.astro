@@ -1,0 +1,188 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import WorksTabs from '../../../components/WorksTabs.astro';
+import { Image } from 'astro:assets';
+
+import type { ImageMetadata } from 'astro';
+const imageModules = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/SozAIImages/*.{png,jpg,jpeg,webp}',
+  { eager: true }
+);
+
+const getImg = (filename: string) => {
+  const match = Object.entries(imageModules).find(([path]) => path.endsWith(`/${filename}`));
+  if (!match) throw new Error(`Image not found: ${filename}`);
+  return match[1].default;
+};
+
+const galleryItems = [
+  {
+    src: getImg('LP.png'),
+    alt: 'ランディングページ（デスクトップ）',
+    desc: 'ランディングページ（デスクトップ）：レスポンシブレイアウト技術を用い、デスクトップ版のランディングページを開発しました。',
+  },
+  {
+    src: getImg('LP2.png'),
+    alt: 'ランディングページ（モバイル）',
+    desc: 'ランディングページ（モバイル）：小さい画面でも使いやすいよう、モバイル対応のレスポンシブデザインを実装しました。',
+  },
+  {
+    src: getImg('LP4.png'),
+    alt: 'ランディングページ 2（デスクトップ）',
+    desc: 'ランディングページ 2（デスクトップ）：レスポンシブレイアウト技術を用い、デスクトップ版のランディングページを開発しました。',
+  },
+  {
+    src: getImg('LP3.png'),
+    alt: 'ランディングページ 2（モバイル）',
+    desc: 'ランディングページ 2（モバイル）：小さい画面でも使いやすいよう、モバイル対応のレスポンシブデザインを実装しました。',
+  },
+  {
+    src: getImg('form.png'),
+    alt: 'お問い合わせ・入力フォーム',
+    desc: 'フォーム：バリデーション機能とバックエンド連携を備えたレスポンシブな入力フォームを開発し、安全な送信処理を実装しました。',
+  },
+  {
+    src: getImg('BYO2.png'),
+    alt: 'オリジナルセット作成機能（デスクトップ）',
+    desc: 'オリジナルセット作成機能（デスクトップ）：フロントエンドでの商品選択とバックエンドAPIを連携させたカスタムセット作成機能を構築しました。',
+  },
+  {
+    src: getImg('BYO.png'),
+    alt: 'オリジナルセット作成機能（モバイル）',
+    desc: 'オリジナルセット作成機能（モバイル）：バックエンドとスムーズに連携するモバイル向けのカスタムセット作成画面を開発しました。',
+  },
+  {
+    src: getImg('receipe.png'),
+    alt: 'レシピページ コンポーネント 1',
+    desc: 'レシピページ コンポーネント 1：バックエンドのデータを動的に表示する再利用可能なレシピページテンプレートを作成しました。',
+  },
+  {
+    src: getImg('receipe2.png'),
+    alt: 'レシピページ コンポーネント 2',
+    desc: 'レシピページ コンポーネント 2：バックエンドから材料データを動的に表示する再利用可能なレシピページテンプレートを作成しました。',
+  },
+  {
+    src: getImg('receipe3.png'),
+    alt: 'レシピページ コンポーネント 3',
+    desc: 'レシピページ コンポーネント 3：バックエンドから画像や説明文を動的に表示する再利用可能なレシピページテンプレートを作成しました。',
+  },
+  {
+    src: getImg('search.png'),
+    alt: '検索バー（デスクトップ）',
+    desc: '検索バー（デスクトップ）：検索バーをクリックするとカテゴリー、人気商品、新着デザイン、記事へのクイックリンクが表示されるドロップダウンUIを実装しました。',
+  },
+  {
+    src: getImg('search2.png'),
+    alt: '検索バー（デスクトップ・拡張版）',
+    desc: '検索バー（デスクトップ・拡張版）：バックエンドから人気商品リストを動的に取得してドロップダウンに表示し、注目商品をすぐ閲覧できるようにしました。',
+  },
+  {
+    src: getImg('search3.png'),
+    alt: 'リアルタイム検索サジェスト機能',
+    desc: '検索バー機能：ユーザーの入力に合わせてリアルタイムで検索候補を更新し、一致するカテゴリー・商品・記事を表示する機能を構築しました。',
+  },
+  {
+    src: getImg('search4.png'),
+    alt: '検索バー（モバイル）',
+    desc: '検索バー（モバイル）：カテゴリー、人気商品、新着デザイン、記事をスムーズに切り替えられるモバイル向け検索UIを設計しました。',
+  },
+];
+---
+
+<Layout title="実績 - インターンシップ" lang="ja" alignTop>
+  <div class="w-full">
+    <WorksTabs lang="ja" activeTab="internship" />
+
+    <div class="md:max-h-[calc(100vh-250px)] md:overflow-y-auto pr-2 space-y-12">
+
+      <!-- 説明文 -->
+      <div class="space-y-2 text-sm md:text-base leading-relaxed text-neutral-800 mb-8">
+        <p>インターンシップにてWebサイト開発を担当しました。</p>
+        <p>
+          Shopifyで構築されたECサイトにおいて、HTML、CSS、JavaScript、Shopify Liquidを使用し、ランディングページなどの新規ページ制作および既存ページの運用・改修を行いました。
+        </p>
+      </div>
+
+      <!-- 3カラムのスクリーンショット一覧 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-12">
+        {galleryItems.map((item) => (
+          <button
+            type="button"
+            class="gallery-trigger group bg-white rounded-lg shadow-sm overflow-hidden p-2 cursor-pointer transition-transform duration-300 hover:scale-[1.03] focus:outline-none"
+            data-desc={item.desc}
+          >
+            <Image
+              src={item.src}
+              alt={item.alt}
+              width={800}
+              class="w-full h-[200px] object-contain rounded"
+            />
+          </button>
+        ))}
+      </div>
+  
+      <!-- モーダル -->
+      <div
+        id="workModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4"
+      >
+        <div class="relative bg-[#F2FBFB] p-6 max-w-2xl w-full rounded-xl shadow-xl text-center">
+          <button
+            id="closeModal"
+            type="button"
+            aria-label="モーダルを閉じる"
+            class="absolute top-3 right-4 text-xl text-neutral-700 hover:text-black cursor-pointer"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+
+          <img
+            id="modalImage"
+            src=""
+            alt=""
+            class="mx-auto max-h-[70vh] w-auto object-contain rounded-lg shadow-sm bg-white mb-4"
+          />
+          <p id="modalDesc" class="text-sm md:text-base text-neutral-800 leading-relaxed"></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const modal = document.getElementById('workModal');
+  const modalImg = document.getElementById('modalImage') as HTMLImageElement | null;
+  const modalDesc = document.getElementById('modalDesc');
+  const closeBtn = document.getElementById('closeModal');
+  const triggers = document.querySelectorAll('.gallery-trigger');
+
+  triggers.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const img = btn.querySelector('img');
+      const desc = btn.getAttribute('data-desc') || '';
+      if (modal && modalImg && modalDesc && img) {
+        modalImg.src = img.currentSrc || img.src;
+        modalImg.alt = img.alt;
+        modalDesc.textContent = desc;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    });
+  });
+
+  const hideModal = () => {
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  };
+
+  closeBtn?.addEventListener('click', hideModal);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) hideModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') hideModal();
+  });
+</script>

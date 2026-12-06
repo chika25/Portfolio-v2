@@ -1,0 +1,161 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import WorksTabs from '../../../components/WorksTabs.astro';
+import { Image } from 'astro:assets';
+import SozAI1 from '../../../assets/SozAI1.png';
+import SozAI2 from '../../../assets/SozAI2.png';
+import SozAI3 from '../../../assets/SozAI3.png';
+import SozAIVideo1 from '../../../assets/SozAIvideo1.png';
+import SozAIVideo2 from '../../../assets/SozAIvideo2.png';
+
+const demoVideos = [
+  {
+    src: '/videos/SozAIVideoHome.mp4',
+    caption: 'ホーム画面（PC）',
+  },
+  {
+    src: '/videos/SozAIVideoSearch.mp4',
+    caption: '動画検索の流れ（PC）',
+  },
+  {
+    src: '/videos/SozAIVideoTagsCategoryVideo.mp4',
+    caption: 'カテゴリー・タグ絞り込み（PC）',
+  },
+  {
+    src: '/videos/SozAIVideoSmartphone.mp4',
+    caption: 'スマートフォン表示（レスポンシブ）',
+  },
+];
+---
+
+<Layout title="実績 - 個人開発" lang="ja" alignTop>
+  <div class="w-full">
+    <WorksTabs lang="ja" activeTab="personal" />
+    
+    <div class="md:max-h-[calc(100vh-250px)] md:overflow-y-auto pr-2 space-y-12">
+
+      <!-- SozAI -->
+      <div class="space-y-2 text-sm md:text-base leading-relaxed text-neutral-800 mb-8">
+        <h2>画像フリー素材サイト 
+          <a href="https://sozaiai.com/"
+            target="_blank"
+            rel="noopener noreferrer">【サイトを見る <i class="fa-solid fa-up-right-from-square"></i>】
+          </a>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-[30px] items-start">
+          <div class="flex flex-col gap-4 md:col-span-1">
+            <Image
+              src={SozAI1}
+              alt="SozAI ホーム画面"
+              width={800}
+              class="w-full aspect-video object-cover object-top rounded-lg shadow-sm"
+            />
+
+            <Image
+              src={SozAI2}
+              alt="SozAI カテゴリー画面"
+              width={800}
+              class="w-full aspect-video object-cover object-top rounded-lg shadow-sm"
+            />
+
+            <Image
+              src={SozAI3}
+              alt="SozAI ダウンロードページ"
+              width={800}
+              class="w-full aspect-video object-cover object-top rounded-lg shadow-sm"
+            />
+          </div>
+          <div class="md:col-span-3">
+            <h3>概要</h3>
+            <p>SozAI — 商用・個人利用が可能なAI生成の無料ストックフォトサイト。</p>
+            <br>
+
+            <h3>担当領域</h3>
+            <p>個人開発（企画・デザイン・フロントエンド実装・AWSインフラ構築）</p>
+            <br>
+
+            <h3>技術スタック・クラウド構成</h3>
+            <p>HTML/CSS [JavaScript] [AWS S3] [CloudFront] [Route 53] [ACM]</p>
+            <br>
+
+            <h3>主な工夫・ポイント</h3>
+            <ul class="!list-disc !list-inside space-y-1">
+              <li class="flex items-start gap-2">
+                <span class="select-none">•</span>
+                <span>クライアントサイドのJSON検索エンジンにより、サーバーレスで高速な絞り込み検索を実装</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="select-none">•</span>
+                <span>AWS S3での静的ホスティングに加え、CloudFront（CDN）とACMによるHTTPS配信を構築</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SozAI video -->
+      <div class="space-y-2 text-sm md:text-base leading-relaxed text-neutral-800 mb-8">
+        <h2>動画フリー素材サイト</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-[30px] items-start">
+          <div class="flex flex-col gap-4 md:col-span-1">
+            <Image
+              src={SozAIVideo2}
+              alt="SozAI Video ホーム画面"
+              width={800}
+              class="w-full aspect-video object-cover object-top rounded-lg shadow-sm"
+            />
+
+            <Image
+              src={SozAIVideo1}
+              alt="SozAI Video カテゴリー画面"
+              width={800}
+              class="w-full aspect-video object-cover object-top rounded-lg shadow-sm"
+            />
+          </div>
+          <div class="md:col-span-3">
+            <h3>概要</h3>
+            <p>SozAI-Video — 商用・個人利用が可能なAI生成の無料動画素材サイト。</p>
+            <br>
+
+            <h3>担当領域</h3>
+            <p>個人開発（企画・デザイン・フルスタック開発・AWSインフラ構築）</p>
+            <br>
+
+            <h3>技術スタック・クラウド構成</h3>
+            <p>HTML/CSS [JavaScript] [WordPress] [AWS S3] [Lightsail]</p>
+            <br>
+
+            <h3>主な工夫・ポイント</h3>
+            <ul class="!list-disc !list-inside space-y-1">
+              <li class="flex items-start gap-2">
+                <span class="select-none">•</span>
+                <span>AWS Lightsail上のカスタムWordPressテーマとAWS S3を連携し、大容量動画の配信・ダウンロード基盤を構築</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="select-none">•</span>
+                <span>ホバーによる動画プレビュー機能やカテゴリー・キーワード検索を実装し、直感的な素材探しを実現</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-row flex-wrap items-start gap-4 md:col-span-1">
+        {demoVideos.map((video) => (
+          <div class="w-[calc(50%-0.5rem)] space-y-1">
+            <video
+              src={video.src}
+              controls
+              muted
+              playsinline
+              preload="metadata"
+              class="w-full h-36 object-contain rounded-lg shadow-sm bg-black/10"
+            ></video>
+            <p class="text-xs text-neutral-600 leading-snug">{video.caption}</p>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </div>
+</Layout>

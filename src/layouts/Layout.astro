@@ -58,9 +58,13 @@ const navItems = [
           </a>
 
           <!-- ナビゲーションメニュー -->
-           <nav class="space-y-4 text-xl">
+                     <!-- ナビゲーションメニュー -->
+          <nav class="space-y-4 text-xl">
             {navItems.map((item) => {
-              const isActive = currentPath === item.href || currentPath === `${item.href}/`;
+              const isActive =
+                currentPath === item.href ||
+                currentPath === `${item.href}/` ||
+                currentPath.startsWith(`${item.href}/`);
               return (
                 <div>
                   <a
@@ -78,6 +82,7 @@ const navItems = [
               );
             })}
           </nav>
+
 
           <!-- 言語切り替え（EN / JP） -->
           <div class="mt-10 text-lg" style="font-family: 'Italiana', serif;">
