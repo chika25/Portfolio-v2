@@ -1,0 +1,69 @@
+---
+interface Props {
+  lang: 'en' | 'ja';
+  activeTab: 'internship' | 'personal';
+}
+
+const { lang, activeTab } = Astro.props;
+
+const internshipHref = lang === 'en' ? '/works' : '/ja/works';
+const personalHref = lang === 'en' ? '/works/personal' : '/ja/works/personal';
+
+const labels = {
+  en: {
+    internship: 'Internship',
+    personal: 'Personal Projects',
+    github: 'Github',
+  },
+  ja: {
+    internship: 'インターンシップ',
+    personal: '個人開発',
+    github: 'Github',
+  },
+};
+
+const t = labels[lang];
+
+const linkBaseClass =
+  "relative inline-block pb-1 text-lg md:text-xl transition-all duration-300 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-white after:transition-all after:duration-300";
+---
+
+<div
+  class="flex flex-wrap items-center justify-center gap-8 md:gap-12 mb-10"
+  style="font-family: 'Italiana', serif;"
+>
+  <!-- Tab 1: Internship -->
+  <a
+    href={internshipHref}
+    class={`${linkBaseClass} ${
+      activeTab === 'internship'
+        ? 'text-black after:w-full'
+        : 'text-neutral-700 hover:text-black after:w-0 hover:after:w-full'
+    }`}
+  >
+    {t.internship}
+  </a>
+
+  <!-- Tab 2: Personal Projects -->
+  <a
+    href={personalHref}
+    class={`${linkBaseClass} ${
+      activeTab === 'personal'
+        ? 'text-black after:w-full'
+        : 'text-neutral-700 hover:text-black after:w-0 hover:after:w-full'
+    }`}
+  >
+    {t.personal}
+  </a>
+
+  <!-- Link 3: External GitHub -->
+  <a
+    href="https://github.com"
+    target="_blank"
+    rel="noopener noreferrer"
+    class={`${linkBaseClass} text-neutral-700 hover:text-black after:w-0 hover:after:w-full inline-flex items-center gap-1.5`}
+  >
+    <span>{t.github}</span>
+   
+  </a>
+</div>

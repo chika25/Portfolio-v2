@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@layer base {
+  h2,h3 {
+    font-weight: bold;
+  }
+}

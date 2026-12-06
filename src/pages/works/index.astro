@@ -1,0 +1,24 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import WorksTabs from '../../components/WorksTabs.astro';
+---
+
+<Layout title="Works - Internship" lang="en" alignTop>
+  <div class="w-full">
+    <WorksTabs lang="en" activeTab="internship" />
+
+    <!-- Description -->
+    <div class="space-y-2 text-sm md:text-base leading-relaxed text-neutral-800 mb-8">
+      <p>Worked as a website developer during my internship.</p>
+      <p>
+        Created new pages (such as landing pages) and managed or modified existing pages
+        using HTML, CSS, JavaScript, and Shopify Liquid on a Shopify-powered site.
+      </p>
+    </div>
+
+    <!-- 3-Column Grid for Screenshots -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- Your Shopify project cards/images go here -->
+    </div>
+  </div>
+</Layout>
