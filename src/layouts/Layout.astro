@@ -40,12 +40,12 @@ const navItems = [
     />
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   </head>
-    <body class="bg-[#D9F4F4] text-neutral-900 min-h-screen selection:bg-neutral-800 selection:text-white">
+      <body class="bg-[#D9F4F4] text-neutral-900 h-dvh overflow-hidden md:h-auto md:min-h-screen md:overflow-visible selection:bg-neutral-800 selection:text-white">
     
-    <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row min-h-screen">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row h-full md:min-h-screen">
       
-      <!-- ヘッダー（スマホ：上部中央揃え2段組 / PC：左サイドバー縦中央固定） -->
-      <aside class="w-full md:w-64 pt-8 pb-4 md:py-0 flex flex-col md:justify-center md:sticky md:top-0 md:h-screen shrink-0">
+      <!-- ヘッダー（スマホ・PCともに固定） -->
+      <aside class="w-full md:w-64 pt-6 pb-3 md:py-0 flex flex-col md:justify-center sticky top-0 z-40 bg-[#D9F4F4] md:sticky md:top-0 md:h-screen shrink-0">
         
         <!-- 1段目（スマホ）：中央に名前、右端に EN / JP -->
         <div class="relative flex items-center justify-center md:block">
@@ -57,26 +57,15 @@ const navItems = [
             Chika Kurihara
           </a>
 
-          <!-- スマホ用 EN / JP（右端に配置） -->
           <div class="md:hidden absolute right-0 text-sm sm:text-base" style="font-family: 'Italiana', serif;">
-            <a
-              href={enPath}
-              class={lang === 'en' ? 'font-bold text-black' : 'text-neutral-600 hover:text-black'}
-            >
-              EN
-            </a>
+            <a href={enPath} class={lang === 'en' ? 'font-bold text-black' : 'text-neutral-600 hover:text-black'}>EN</a>
             <span class="mx-1 text-neutral-500">/</span>
-            <a
-              href={jaPath}
-              class={lang === 'ja' ? 'font-bold text-black' : 'text-neutral-600 hover:text-black'}
-            >
-              JP
-            </a>
+            <a href={jaPath} class={lang === 'ja' ? 'font-bold text-black' : 'text-neutral-600 hover:text-black'}>JP</a>
           </div>
         </div>
 
-        <!-- 2段目（スマホ）：About Works Skills Contact を横一列で中央配置 -->
-        <nav class="mt-5 md:mt-0 flex flex-row justify-center md:flex-col md:justify-start gap-6 sm:gap-8 md:gap-0 md:space-y-4 text-lg sm:text-xl">
+        <!-- 2段目（スマホ）：横一列メニュー -->
+        <nav class="mt-4 md:mt-0 flex flex-row justify-center md:flex-col md:justify-start gap-6 sm:gap-8 md:gap-0 md:space-y-4 text-lg sm:text-xl">
           {navItems.map((item) => {
             const isActive =
               currentPath === item.href ||
@@ -100,35 +89,25 @@ const navItems = [
           })}
         </nav>
 
-        <!-- PC用 Language EN / JP（スマホでは隠す） -->
+        <!-- PC用 Language EN / JP -->
         <div class="hidden md:block mt-10 text-lg" style="font-family: 'Italiana', serif;">
           <span class="mr-2 text-neutral-800">Language</span>
-          <a
-            href={enPath}
-            class={lang === 'en' ? 'font-bold text-black' : 'text-neutral-600 hover:text-black'}
-          >
-            EN
-          </a>
+          <a href={enPath} class={lang === 'en' ? 'font-bold text-black' : 'text-neutral-600 hover:text-black'}>EN</a>
           <span class="mx-1 text-neutral-500">/</span>
-          <a
-            href={jaPath}
-            class={lang === 'ja' ? 'font-bold text-black' : 'text-neutral-600 hover:text-black'}
-          >
-            JP
-          </a>
+          <a href={jaPath} class={lang === 'ja' ? 'font-bold text-black' : 'text-neutral-600 hover:text-black'}>JP</a>
         </div>
 
       </aside>
 
-      <!-- 右側（スマホでは下側）メインコンテンツエリア -->
+      <!-- メインコンテンツエリア -->
       <main
-        class={`flex-1 pb-12 md:pb-16 md:pl-20 lg:pl-30 flex min-h-[70vh] md:min-h-screen ${
+        class={`flex-1 pb-8 md:pb-16 md:pl-20 lg:pl-30 flex overflow-hidden md:overflow-visible md:min-h-screen ${
           alignTop
-            ? 'pt-6 md:pt-[140px] items-start'
-            : 'py-8 md:py-16 items-center justify-center'
+            ? 'pt-2 md:pt-[140px] items-start'
+            : 'py-4 md:py-16 items-center justify-center'
         }`}
       >
-        <div class="w-full" style="font-family: 'Kay Pho Du', serif;">
+        <div class="w-full h-full md:h-auto flex flex-col justify-center" style="font-family: 'Kay Pho Du', serif;">
           <slot />
         </div>
       </main>
@@ -136,6 +115,4 @@ const navItems = [
     </div>
 
   </body>
-
-
 </html>
