@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@theme {
+  --breakpoint-md: 822px;
+  --breakpoint-lg: 1100px;
+}
+
 @layer base {
   h2,h3 {
     font-weight: bold;

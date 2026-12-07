@@ -41,30 +41,63 @@ const demoVideos = [
           rel="noopener noreferrer">【Visit Live Site  <i class="fa-solid fa-up-right-from-square"></i>】
         </a>
       </h2>
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-[30px] items-start">
-        <div class="flex flex-col gap-4 md:col-span-1">
-          <Image
-            src={SozAI1}
-            alt="SozAI ホーム画面"
-            width={800}
-            class="w-full aspect-video object-cover object-top rounded-lg shadow-sm"
-          />
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-[30px] items-start">
+        <!-- ドット切り替え式カルーセル -->
+          <div class="lg:col-span-2 w-full">
+            <div class="carousel-container w-full" data-carousel="sozai">
+              <!-- 画像表示枠（角丸なし・シャープなエッジにしたい場合は rounded-lg を外す） -->
+              <div class="relative w-full aspect-video overflow-hidden shadow-sm bg-white">
+                <div class="carousel-slide transition-opacity duration-300 opacity-100">
+                  <Image
+                    src={SozAI1}
+                    alt="SozAI Home"
+                    width={800}
+                    class="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div class="carousel-slide hidden transition-opacity duration-300 opacity-0">
+                  <Image
+                    src={SozAI2}
+                    alt="SozAI Category Page"
+                    width={800}
+                    class="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div class="carousel-slide hidden transition-opacity duration-300 opacity-0">
+                  <Image
+                    src={SozAI3}
+                    alt="SozAI Download Page"
+                    width={800}
+                    class="w-full h-full object-cover object-top"
+                  />
+                </div>
+              </div>
 
-          <Image
-            src={SozAI2}
-            alt="SozAI カテゴリー画面"
-            width={800}
-            class="w-full aspect-video object-cover object-top rounded-lg shadow-sm"
-          />
+              <!-- 下部の丸いドット（インジケーター） -->
+              <div class="flex justify-center items-center gap-3 mt-4">
+                <button
+                  type="button"
+                  aria-label="Slide 1"
+                  class="carousel-dot w-3.5 h-3.5 rounded-full bg-white shadow-xs transition-all cursor-pointer scale-110"
+                  data-index="0"
+                ></button>
+                <button
+                  type="button"
+                  aria-label="Slide 2"
+                  class="carousel-dot w-3.5 h-3.5 rounded-full bg-white/50 hover:bg-white/80 transition-all cursor-pointer"
+                  data-index="1"
+                ></button>
+                <button
+                  type="button"
+                  aria-label="Slide 3"
+                  class="carousel-dot w-3.5 h-3.5 rounded-full bg-white/50 hover:bg-white/80 transition-all cursor-pointer"
+                  data-index="2"
+                ></button>
+              </div>
+            </div>
+          </div>
 
-          <Image
-            src={SozAI3}
-            alt="SozAI ダウンロードページ"
-            width={800}
-            class="w-full aspect-video object-cover object-top rounded-lg shadow-sm"
-          />
-        </div>
-        <div class="md:col-span-3">
+        <div class="lg:col-span-3">
           <h3>Overview</h3>
           <p>SozAI — Free AI-generated stock photo website for commercial & personal use.</p>
           <br>
@@ -74,7 +107,7 @@ const demoVideos = [
           <br>
 
           <h3>Tech Stack & Cloud Infrastructure</h3>
-          <p>HTML/CSS [JavaScript] [AWS S3]  [CloudFront] [Route 53] [ACM]  </p>
+          <p>[HTML/CSS] [JavaScript] [AWS S3]  [CloudFront] [Route 53] [ACM]  </p>
           <br>
 
           <h3>Key Highlights</h3>
@@ -95,24 +128,64 @@ const demoVideos = [
     <!-- SozAI video -->
     <div class="space-y-2 text-sm md:text-base leading-relaxed text-neutral-800 mb-8">
       <h2>Video Library Website</h2>
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-[30px] items-start">
-        <div class="flex flex-col gap-4 md:col-span-1">
-          <Image
-            src={SozAIVideo2}
-            alt="SozAI Video ホーム画面"
-            width={800}
-            class="w-full aspect-video object-cover object-top rounded-lg shadow-sm"
-          />
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-[30px] items-start">
+        <!-- ドット切り替え式カルーセル -->
+        <div class="lg:col-span-2 w-full">
+          <div class="carousel-container w-full" data-carousel="sozai">
+            <!-- 画像表示枠（角丸なし・シャープなエッジにしたい場合は rounded-lg を外す） -->
+            <div class="relative w-full aspect-video overflow-hidden shadow-sm bg-white">
+              <div class="carousel-slide transition-opacity duration-300 opacity-100">
+                <Image
+                  src={SozAIVideo2}
+                  alt="SozAI Video Home"
+                  width={800}
+                  class="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div class="carousel-slide hidden transition-opacity duration-300 opacity-0">
+                <Image
+                  src={SozAIVideo1}
+                  alt="SozAI Video Category Page"
+                  width={800}
+                  class="w-full h-full object-cover object-top"
+                />
+              </div>
+              {demoVideos.map((video) => (
+                <div class="carousel-slide hidden w-full h-full relative bg-black/5 transition-opacity duration-300 opacity-0">
+                  <video
+                    src={video.src}
+                    controls
+                    muted
+                    playsinline
+                    preload="metadata"
+                    class="w-full h-full object-contain"
+                  ></video>
+                  <!-- 動画のキャプション（左上に小さく表示・不要ならこのpタグを消してOK） -->
+                  <p class="absolute top-2 left-2 bg-white/85 px-2 py-0.5 rounded text-xs text-neutral-800 pointer-events-none">
+                    {video.caption}
+                  </p>
+                </div>
+              ))}
+            </div>
 
-          <Image
-            src={SozAIVideo1}
-            alt="SozAI Video カテゴリー画面"
-            width={800}
-            class="w-full aspect-video object-cover object-top rounded-lg shadow-sm"
-          />
-
+            <!-- 下部の丸いドット（画像2枚 ＋ 動画4本 ＝ 計6個を自動生成） -->
+            <div class="flex justify-center items-center gap-3 mt-4">
+              {[0, 1, ...demoVideos.map((_, i) => i + 2)].map((dotIndex) => (
+                <button
+                  type="button"
+                  aria-label={`Slide ${dotIndex + 1}`}
+                  class={`carousel-dot w-3.5 h-3.5 rounded-full transition-all cursor-pointer ${
+                    dotIndex === 0
+                      ? 'bg-white shadow-xs scale-110'
+                      : 'bg-white/50 hover:bg-white/80'
+                  }`}
+                  data-index={dotIndex}
+                ></button>
+              ))}
+            </div>
+          </div>
         </div>
-        <div class="md:col-span-3">
+        <div class="lg:col-span-3">
           <h3>Overview</h3>
           <p>SozAI — Free AI-generated stock video website for commercial & personal use.</p>
           <br>
@@ -122,7 +195,7 @@ const demoVideos = [
           <br>
 
           <h3>Tech Stack & Cloud Infrastructure</h3>
-          <p>HTML/CSS [JavaScript] [WordPress] [AWS S3]  [LightSail]</p>
+          <p>[HTML/CSS] [JavaScript] [WordPress] [AWS S3]  [LightSail]</p>
           <br>
 
           <h3>Key Highlights</h3>
@@ -139,23 +212,38 @@ const demoVideos = [
         </div>
       </div>
     </div>
-    <div class="flex flex-row flex-wrap items-start gap-4 md:col-span-1">
-      {demoVideos.map((video) => (
-        <div class="w-[calc(50%-0.5rem)] space-y-1">
-          <video
-            src={video.src}
-            controls
-            muted
-            playsinline
-            preload="metadata"
-            class="w-full h-36 object-contain rounded-lg shadow-sm bg-black/10"
-          ></video>
-          <p class="text-xs text-neutral-600 leading-snug">{video.caption}</p>
-        </div>
-      ))}
-    </div>
-
-
    </div>
   </div>
 </Layout>
+<script>
+  document.querySelectorAll('.carousel-container').forEach((container) => {
+    const slides = container.querySelectorAll('.carousel-slide');
+    const dots = container.querySelectorAll('.carousel-dot');
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const targetIndex = Number(dot.getAttribute('data-index'));
+
+        slides.forEach((slide, i) => {
+          if (i === targetIndex) {
+            slide.classList.remove('hidden');
+            requestAnimationFrame(() => slide.classList.replace('opacity-0', 'opacity-100'));
+          } else {
+            slide.classList.add('hidden', 'opacity-0');
+            slide.classList.remove('opacity-100');
+          }
+        });
+
+        dots.forEach((d, i) => {
+          if (i === targetIndex) {
+            d.classList.remove('bg-white/50');
+            d.classList.add('bg-white', 'scale-110', 'shadow-xs');
+          } else {
+            d.classList.add('bg-white/50');
+            d.classList.remove('bg-white', 'scale-110', 'shadow-xs');
+          }
+        });
+      });
+    });
+  });
+</script>
